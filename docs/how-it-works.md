@@ -53,7 +53,7 @@ Some differences are right: a bug you did not copy, a font you replaced. `unhusk
 
 ## Measuring
 
-`unhusk measure` opens both apps in turn, ten times each, and swaps the order every time. On macOS it takes the time until the first window is on screen, and memory as Activity Monitor counts it, over all processes. On Linux it takes memory only. Every run is kept in `measure.json`, along with how busy the machine was.
+`unhusk measure` opens both apps in turn, ten times each by default (`--runs N` changes this), and swaps the order every time. On macOS it takes the time until the first window is on screen, and memory as Activity Monitor counts it, over all processes. On Linux it takes memory only. Every run is kept in `measure.json`, along with how busy the machine was.
 
 The size of the original is its Electron, its own files and the packages in `dependencies` with what those need. `devDependencies` do not ship, so they do not count.
 

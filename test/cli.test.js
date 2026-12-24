@@ -134,6 +134,14 @@ test("what is typed wrong is named, together with what to do", () => {
   for (const [args, says] of [
     [["recrod"], /^unhusk: there is no command "recrod"\. Run: npx unhusk --help\n$/],
     [["toString"], /there is no command "toString"/],
+    [["scan", "--size"], /scan does not take --size\. Run: npx unhusk --help/],
+    [["scan", "--runs", "abc"], /scan does not take --runs\. Run: npx unhusk --help/],
+    [["init", "app", "--json"], /init does not take --json\. Run: npx unhusk --help/],
+    [["record", "--size"], /record does not take --size\. Run: npx unhusk --help/],
+    [["check", "--reason", "not used"], /check does not take --reason\. Run: npx unhusk --help/],
+    [["accept", "a/0", "--force"], /accept does not take --force\. Run: npx unhusk --help/],
+    [["measure", "--reason", "not used"], /measure does not take --reason\. Run: npx unhusk --help/],
+    [["report", "--json"], /report does not take --json\. Run: npx unhusk --help/],
     [["record", "--flow", "a"], /^unhusk: there is no option --flow\. Run: npx unhusk --help\n$/],
     [["record", "--", "--flow"], /"--flow" is one word too many for record/],
     [["accept", "a/0", "--reason", "The", "new", "font"], /"new" is one word too many for accept/],
@@ -157,4 +165,11 @@ test("a mistake is told without a stack, and one of unhusk itself with it", () =
   const own = unhusk("check", "-C", folder("odd", { "unhusk.json": plan }), { env: { ...process.env, NODE_OPTIONS: "--import=data:text/javascript,Object.entries=null" } });
   assert.equal(own.code, 2);
   assert.match(own.said, /a mistake in unhusk itself[^]*Object\.entries[^]*\n\s+at /);
+});
+
+test("help and version still work with a command, and measure documents runs", () => {
+  const { code, said } = unhusk("measure", "--help");
+  assert.equal(code, 0);
+  assert.match(said, /--runs N/);
+  assert.equal(unhusk("scan", "--version").code, 0);
 });
